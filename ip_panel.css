@@ -1,0 +1,807 @@
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+.ip13p-body{background:transparent}
+.ip13p-window{position:absolute;left:0;top:0;width:100%;height:100%;min-width:520px;min-height:360px;background:#0b1220;border:none;border-radius:12px;color:#e5e7eb;display:flex;flex-direction:column;overflow:hidden}
+.ip13p-titlebar{cursor:default;user-select:none;background:#111827;border-bottom:1px solid #1f2937;padding:6px 8px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.ip13p-title-actions{display:flex;gap:6px;align-items:center}
+
+/* 播放状态指示器样式 */
+.ip13p-play-indicator {
+  margin-left: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: rgba(16, 185, 129, 0.2);
+  transition: all 0.2s ease;
+}
+
+.ip13p-play-indicator.playing {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    background-color: rgba(16, 185, 129, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    background-color: rgba(16, 185, 129, 0.4);
+    transform: scale(1.1);
+  }
+  100% {
+    background-color: rgba(16, 185, 129, 0.2);
+    transform: scale(1);
+  }
+}
+.ip13p-small{font-size:11px;opacity:.85}
+.ip13p-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:6px 8px;border-bottom:1px solid #1f2937;background:#0f172a;position:relative}
+.ip13p-toolbar label{display:flex;align-items:center;gap:0;font-size:12px;height:24px;box-sizing:border-box;transition: all 0.2s ease;}
+.ip13p-toolbar label:hover{color:#ffffff;text-shadow:0 0 5px rgba(255,255,255,0.8);}
+.ip13p-toolbar-spacer{flex:1 1 auto}
+
+/* 分组样式 - 为相关元素添加线框 */
+.ip13p-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  margin: 2px;
+  border: 1px solid #374151;
+  border-radius: 4px;
+  background-color: rgba(55, 65, 81, 0.2);
+  transition: all 0.2s ease;
+  height: 24px;
+  box-sizing: border-box;
+}
+
+.ip13p-group:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(55, 65, 81, 0.3);
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.2);
+}
+
+.ip13p-group label {
+  margin: 0;
+  transition: all 0.2s ease;
+}
+
+.ip13p-group label:hover {
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+.ip13p-controls{display:flex;gap:5px;flex-wrap:nowrap}
+.ip13p-editorwrap{flex:1;min-height:0;padding:10px;display:flex;flex-direction:column;overflow:hidden}
+#ip13p-text{width:100%;height:100%;min-height:300px;border:1px solid #334155;border-radius:10px;background:#0b1220;color:#e5e7eb;padding:12px;outline:none;resize:none;line-height:1.8;font:16px/1.8 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial;flex:1;box-sizing:border-box;transition: all 0.2s ease;}
+#ip13p-text::selection{background:var(--ip13p-hl, #fbbf24)}
+
+/* Textarea滚动条样式 - 提高亮度使其更明显 */
+#ip13p-text::-webkit-scrollbar {
+  width: 12px;
+  background-color: #1e293b;
+}
+
+#ip13p-text::-webkit-scrollbar-track {
+  background-color: #1e293b;
+  border-radius: 6px;
+}
+
+#ip13p-text::-webkit-scrollbar-thumb {
+  background-color: #475569;
+  border-radius: 6px;
+  border: 2px solid #1e293b;
+}
+
+#ip13p-text::-webkit-scrollbar-thumb:hover {
+  background-color: #64748b;
+}
+
+#ip13p-text::-webkit-scrollbar-thumb:active {
+  background-color: #94a3b8;
+}
+.ip13p-actions{display:none}
+/* 状态显示区域 */
+.ip13p-status {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: 10px;
+  font-size: 12px;
+  color: #9ca3af;
+  min-width: 80px;
+  gap: 8px;
+  height: 24px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.ip13p-status:hover {
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+/* 状态文字样式 */
+.ip13p-status-text {
+  margin-right: 5px;
+  font-weight: bold;
+  color: #9ca3af;
+  transition: all 0.2s ease;
+}
+
+.ip13p-status:hover .ip13p-status-text {
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+#ip13p-line-info {
+  margin-bottom: 0;
+  transition: all 0.2s ease;
+}
+
+#ip13p-line-info:hover {
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+#ip13p-progress {
+  font-weight: bold;
+  color: #9ca3af;
+  transition: all 0.2s ease;
+}
+
+#ip13p-progress:hover {
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+/* 控制按钮区域 - 按钮大小减小 */
+.btn{padding:0;width:24px;height:24px;border:1px solid #374151;border-radius:4px;background:#111827;color:#e5e7eb;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;transition: all 0.2s ease;}
+.btn:hover{border-color: rgba(255, 255, 255, 0.8); background-color: rgba(255, 255, 255, 0.1); box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);}
+.btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+.btn.danger{background:#111827;border-color:#374151;color:#e5e7eb;transition: all 0.2s ease;}
+.btn.danger:hover{border-color: rgba(255, 255, 255, 0.8); background-color: rgba(255, 255, 255, 0.1); box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);}
+
+/* 语言切换按钮样式 - 边框宽度与最大化按钮一致 */
+#ip13p-lang-switch {
+  border: 1px solid #374151;
+  font-weight: normal; /* 不加粗 */
+  width: 40px; /* 增加宽度以容纳文本 */
+  font-size: 11px; /* 字体小一号 */
+  display: flex; /* 与高亮按钮显示方式一致 */
+  align-items: center; /* 与高亮按钮对齐方式一致 */
+  gap: 0; /* 与高亮按钮间距一致 */
+  transition: all 0.2s ease;
+}
+
+#ip13p-lang-switch:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);
+}
+
+/* 播放状态高亮 */
+.btn.playing {
+  background-color: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+  box-shadow: 0 0 8px 2px rgba(16, 185, 129, 0.4);
+}
+
+/* 朗读完成状态高亮 - 深绿色 */
+.btn.completed {
+  background-color: #059669;
+  border-color: #059669;
+  color: #ffffff;
+  box-shadow: 0 0 8px 2px rgba(5, 150, 105, 0.4);
+}
+
+/* 朗读完成闪烁效果 */
+.btn.completed-flash {
+  animation: completedFlash 1s ease-in-out infinite;
+}
+
+@keyframes completedFlash {
+  0% { 
+    background-color: #059669; 
+    border-color: #059669; 
+    color: #ffffff;
+    box-shadow: 0 0 8px 2px rgba(5, 150, 105, 0.4);
+  }
+  50% { 
+    background-color: #10b981; 
+    border-color: #10b981; 
+    color: #ffffff;
+    box-shadow: 0 0 15px 5px rgba(16, 185, 129, 0.8);
+  }
+  100% { 
+    background-color: #059669; 
+    border-color: #059669; 
+    color: #ffffff;
+    box-shadow: 0 0 8px 2px rgba(5, 150, 105, 0.4);
+  }
+}
+
+/* 暂停状态高亮 */
+.btn.paused {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 0 8px 2px rgba(59, 130, 246, 0.4);
+}
+
+/* 停止按钮闪烁效果 */
+.btn.stop-flash {
+  animation: stopFlash 1s ease-out;
+}
+
+@keyframes stopFlash {
+  0% { background-color: #ef4444; border-color: #ef4444; box-shadow: 0 0 10px 3px rgba(239, 68, 68, 0.6); }
+  100% { background-color: #111827; border-color: #374151; box-shadow: none; }
+}
+
+/* 上一个/下一个按钮闪烁效果 */
+.btn.nav-flash {
+  animation: navFlash 1s ease-out;
+}
+
+@keyframes navFlash {
+  0% { background-color: #eab308; border-color: #eab308; box-shadow: 0 0 10px 3px rgba(234, 179, 8, 0.6); }
+  100% { background-color: #111827; border-color: #374151; box-shadow: none; }
+}
+
+/* 功能按钮白色光晕效果 */
+.btn.white-glow {
+  animation: whiteGlow 1s ease-out;
+}
+
+@keyframes whiteGlow {
+  0% { box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.6); }
+  100% { box-shadow: none; }
+}
+
+/* 通用悬停光晕效果 - 白色光晕，线框高亮 */
+.hover-glow {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);
+  border-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* 通用点击渐变效果 - 一秒钟渐变 */
+.click-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.click-effect:active {
+  animation: clickPulse 1s ease-out;
+}
+
+@keyframes clickPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.4);
+    transform: scale(0.98);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    transform: scale(1);
+  }
+}
+
+/* 按钮容器 - 水平排列 */
+.ip13p-controls{display:flex;flex-direction:row;gap:5px;flex-wrap:nowrap}
+
+/* 语音列表和字体列表样式 */
+#ip13p-voice, #ip13p-fontsize {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #374151;
+  border-radius: 4px;
+  padding: 2px 4px;
+  height: 24px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+#ip13p-voice:hover, #ip13p-fontsize:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);
+}
+
+#ip13p-voice:active, #ip13p-fontsize:active {
+  animation: clickPulse 1s ease-out;
+}
+
+#ip13p-voice option, #ip13p-fontsize option {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* 减半宽度样式 */
+#ip13p-voice {
+  width: 378px; /* 284px * 4/3 = 378.67px, 取整为378px */
+}
+
+#ip13p-rate, #ip13p-pitch, #ip13p-vol {
+  width: 60px;
+  height: 24px;
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #374151;
+  border-radius: 4px;
+  padding: 2px 4px;
+  box-sizing: border-box;
+  margin-right: -4px;
+  transition: all 0.2s ease;
+}
+
+#ip13p-rate:hover, #ip13p-pitch:hover, #ip13p-vol:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);
+}
+
+#ip13p-rate:active, #ip13p-pitch:active, #ip13p-vol:active {
+  animation: clickPulse 1s ease-out;
+}
+
+#ip13p-fontsize {
+  width: 32px;
+}
+
+#ip13p-fg, #ip13p-bg, #ip13p-hl {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+/* 调整大小手柄 */
+/* 拖动条基础样式 - 提高优先级 */
+  div.ip-panel-resizer {
+    position: absolute !important;
+    background: transparent !important;
+    z-index: 10 !important;
+    display: block !important;
+  }
+
+  /* 下拉菜单样式 */
+  .ip13p-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    min-width: 200px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  .ip13p-dropdown-header {
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #e5e7eb;
+    border-bottom: 1px solid #374151;
+    background-color: #111827;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .ip13p-dropdown-content {
+    padding: 4px 0;
+  }
+
+  .ip13p-encoding-option {
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #e5e7eb;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .ip13p-encoding-option:hover {
+    background-color: #374151;
+    box-shadow: inset 0 0 8px 2px rgba(255, 255, 255, 0.2);
+  }
+
+  .ip13p-encoding-option:active {
+    animation: clickPulse 1s ease-out;
+  }
+
+  .ip13p-encoding-option.active {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+
+  /* 搜索控制区域样式 */
+  .ip13p-search-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 10px;
+    padding: 2px 4px;
+    border: 1px solid #374151;
+    border-radius: 4px;
+    background-color: #1f2937;
+    height: 24px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+  }
+
+  .ip13p-search-controls:hover {
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.2);
+  }
+
+  .ip13p-search-input {
+    width: 150px;
+    height: 24px;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #374151;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 12px;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+  }
+
+  .ip13p-search-input:hover {
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.2);
+  }
+
+  .ip13p-search-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 8px 2px rgba(37, 99, 235, 0.4);
+  }
+
+  .ip13p-search-count {
+    font-size: 12px;
+    color: #9ca3af;
+    min-width: 40px;
+    text-align: center;
+    margin: 0 2px;
+  }
+
+  /* 搜索结果高亮样式 */
+  .ip13p-search-highlight {
+    background-color: var(--ip13p-hl, #fbbf24);
+    color: #000000;
+    font-weight: bold;
+  }
+
+  /* 编码显示样式 */
+  .ip13p-encoding-display {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-left: 8px;
+    padding: 2px 6px;
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+
+  .ip13p-encoding-display:hover {
+    color: #ffffff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);
+  }
+
+  /* 历史记录菜单样式 */
+  #ip13p-history-menu {
+    position: fixed;
+    top: 120px;
+    right: 8px;
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    min-width: 400px;
+    max-width: 500px;
+    max-height: 400px;
+    overflow: hidden;
+    display: none;
+    resize: none;
+  }
+
+  .ip13p-history-close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .ip13p-history-close-btn:hover {
+    background-color: #374151;
+    color: #ffffff;
+  }
+
+  .ip13p-dropdown-header {
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #e5e7eb;
+    border-bottom: 1px solid #374151;
+    background-color: #111827;
+    border-radius: 6px 6px 0 0;
+    position: relative;
+    cursor: move;
+    user-select: none;
+  }
+
+  /* 历史记录控制区域 */
+  .ip13p-history-controls {
+    position: absolute;
+    right: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 2px;
+  }
+
+  /* 历史记录清除按钮样式 */
+  .ip13p-history-clear-btn {
+    width: 18px;
+    height: 18px;
+    background: none;
+    border: 1px solid #374151;
+    border-radius: 3px;
+    color: #9ca3af;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .ip13p-history-clear-btn:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+  }
+
+  .ip13p-history-sort-btn {
+    width: 18px;
+    height: 18px;
+    background: none;
+    border: 1px solid #374151;
+    border-radius: 3px;
+    color: #9ca3af;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .ip13p-history-sort-btn:hover {
+    border-color: #e5e7eb;
+    color: #e5e7eb;
+  }
+
+  .ip13p-history-sort-btn.active {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+  }
+
+  /* 历史记录窗口调整大小手柄 - 修复拖动问题 */
+  #ip13p-history-menu .history-resizer {
+    position: absolute;
+    background: transparent;
+    z-index: 1001;
+  }
+
+  #ip13p-history-menu .history-resizer-top {
+    top: -5px;
+    left: 10px; /* 避免与左侧拖动区域重叠 */
+    right: 10px; /* 避免与右侧拖动区域重叠 */
+    width: auto;
+    height: 10px;
+    cursor: ns-resize;
+  }
+
+  #ip13p-history-menu .history-resizer-right {
+    top: 10px; /* 避免与顶部拖动区域重叠 */
+    right: -5px;
+    width: 10px;
+    height: auto;
+    bottom: 10px; /* 避免与底部拖动区域重叠 */
+    cursor: ew-resize;
+  }
+
+  #ip13p-history-menu .history-resizer-bottom {
+    bottom: -5px;
+    left: 10px; /* 避免与左侧拖动区域重叠 */
+    right: 10px; /* 避免与右侧拖动区域重叠 */
+    width: auto;
+    height: 10px;
+    cursor: ns-resize;
+  }
+
+  #ip13p-history-menu .history-resizer-left {
+    top: 10px; /* 避免与顶部拖动区域重叠 */
+    left: -5px;
+    width: 10px;
+    height: auto;
+    bottom: 10px; /* 避免与底部拖动区域重叠 */
+    cursor: ew-resize;
+  }
+
+  /* 移除了右下角拖动点的样式 */
+
+  .ip13p-history-item {
+    padding: 8px 12px;
+    border-bottom: 1px solid #374151;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .ip13p-history-item:hover {
+    background-color: #374151;
+  }
+
+  .ip13p-history-item:last-child {
+    border-bottom: none;
+  }
+
+  .ip13p-history-content {
+    font-size: 12px;
+    color: #e5e7eb;
+    margin-bottom: 4px;
+    word-break: break-word;
+    line-height: 1.4;
+  }
+
+  .ip13p-history-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #9ca3af;
+  }
+
+  .ip13p-history-date {
+    margin-right: 8px;
+    font-weight: 500;
+  }
+
+  .ip13p-history-time {
+    flex: 1;
+  }
+
+  .ip13p-history-delete {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    cursor: pointer;
+    font-size: 10px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    margin-left: 8px;
+    transition: all 0.2s;
+  }
+
+  .ip13p-history-delete:hover {
+    background-color: #ef4444;
+    color: #ffffff;
+  }
+
+  .ip13p-history-empty {
+    padding: 20px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+  }
+
+  /* 滑块值显示样式 */
+  .ip13p-slider-value {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-left: -4px;
+    min-width: 30px;
+    text-align: center;
+    display: inline-block;
+    vertical-align: middle;
+    padding-left: 0;
+    transition: all 0.2s ease;
+  }
+
+  .ip13p-slider-value:hover {
+    color: #ffffff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+  }
+
+  /* 文件读取进度条 */
+  .ip13p-file-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background-color: #2563eb;
+    width: 0%;
+    transition: width 0.3s;
+  }
+  
+  /* 顶部拖动条 - 高度减半 */
+  div.ip-panel-resizer-top {
+    position: absolute !important;
+    top: -5px !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 5px !important;
+    cursor: ns-resize !important;
+    z-index: 10 !important;
+    background: transparent !important;
+    display: block !important;
+  }
+
+  /* 左侧拖动条 - 高度减半 */
+  div.ip-panel-resizer-left {
+    position: absolute !important;
+    top: 0 !important;
+    left: -5px !important;
+    width: 5px !important;
+    height: 100% !important;
+    cursor: ew-resize !important;
+    z-index: 10 !important;
+    background: transparent !important;
+    display: block !important;
+  }
+
+  div.ip-panel-resizer-right {
+    position: absolute !important;
+    top: 0 !important;
+    right: -5px !important;
+    width: 5px !important;
+    height: 100% !important;
+    cursor: ew-resize !important;
+    z-index: 10 !important;
+    background: transparent !important;
+    display: block !important;
+  }
+
+  div.ip-panel-resizer-bottom {
+    position: absolute !important;
+    bottom: -5px !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 5px !important;
+    cursor: ns-resize !important;
+    z-index: 10 !important;
+    background: transparent !important;
+    display: block !important;
+  }
+
+  /* 移除了主面板的右下角拖动点样式 */

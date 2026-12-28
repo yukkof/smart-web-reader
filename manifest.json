@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "智能网页朗读助手 / Smart Web Reader",
+  "version": "2.6",
+  "description": "双击网页段落即可朗读，自动识别语言，支持暂停/继续、跟随高亮、悬浮窗与文本编辑面板；全程在本机用浏览器语音合成，不联网、不收集数据。",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "contextMenus",
+    "clipboardWrite",
+    "clipboardRead",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "read_clipboard_to_input": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "把剪贴板文字贴到输入面板并立即朗读 / Read clipboard in Input Panel"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ip_panel.html",
+        "ip_panel.js",
+        "ip_panel.css",
+        "debug.html",
+        "debug.js",
+        "ttslog.html",
+        "ttslog.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

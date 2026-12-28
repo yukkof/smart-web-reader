@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>输入面板</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="ip_panel.css">
+</head>
+<body class="ip13p-body">
+  <div id="ip13p-window" class="ip13p-window">
+    <div id="ip13p-title" class="ip13p-titlebar">
+      <span>输入面板</span>
+      <div id="ip13p-play-indicator" class="ip13p-play-indicator" style="display: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#10b981">
+          <path d="M8,5.14V19.14L19,12.14L8,5.14Z" />
+        </svg>
+      </div>
+      <div class="ip13p-title-actions">
+        <!-- 语言切换按钮 -->
+        <button id="ip13p-lang-switch" class="btn" title="切换语言/Change Language">中/EN</button>
+        <button id="ip13p-max" class="btn" title="最大化 / 恢复">🗖</button>
+        <button id="ip13p-close" class="btn danger" title="关闭">✕</button>
+      </div>
+    </div>
+
+    <div class="ip13p-toolbar">
+      <label>Voice
+        <select id="ip13p-voice"></select>
+      </label>
+      <label>Speed
+        <input id="ip13p-rate" type="range" min="0.5" max="2" step="0.1" value="1"><span id="ip13p-rate-value" class="ip13p-slider-value">1.0</span>
+      </label>
+      <label>Pitch
+        <input id="ip13p-pitch" type="range" min="0.5" max="2" step="0.1" value="1"><span id="ip13p-pitch-value" class="ip13p-slider-value">1.0</span>
+      </label>
+      <label>Volume
+        <input id="ip13p-vol" type="range" min="0" max="1" step="0.1" value="1"><span id="ip13p-vol-value" class="ip13p-slider-value">1.0</span>
+      </label>
+
+      <label>Font
+        <input id="ip13p-fontsize" type="number" min="12" max="36" value="16" style="width:64px"> px
+      </label>
+      
+      <!-- 文字与颜色框分组 -->
+      <div class="ip13p-group">
+        <label>Text
+          <input id="ip13p-fg" type="color" value="#e5e7eb">
+        </label>
+      </div>
+      
+      <!-- 背景颜色与颜色框分组 -->
+      <div class="ip13p-group">
+        <label>Background
+          <input id="ip13p-bg" type="color" value="#0b1220">
+        </label>
+      </div>
+
+      <!-- 跟随阅读与勾选框分组 -->
+      <div class="ip13p-group">
+        <label>
+          <input id="ip13p-follow" type="checkbox" checked>
+          跟随阅读
+        </label>
+      </div>
+
+      <!-- 单段与勾选框分组 -->
+      <div class="ip13p-group">
+        <label>
+          <input id="ip13p-single" type="checkbox">
+          单段模式
+        </label>
+      </div>
+
+      <!-- 高亮与颜色分组 -->
+      <div class="ip13p-group">
+        <label>高亮
+          <input id="ip13p-hl" type="color" value="#fbbf24">
+        </label>
+      </div>
+
+      <!-- 搜索和清除按钮 -->
+      <button id="ip13p-search-btn" class="btn" title="搜索文本内容">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z" />
+        </svg>
+      </button>
+      <button id="ip13p-clear-btn" class="btn" title="清空文本内容">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" />
+        </svg>
+      </button>
+
+      <!-- 历史记录按钮 -->
+      <button id="ip13p-history-btn" class="btn" title="查看播放历史">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.5,8H12V13L16.28,15.54L17,14.33L13.5,12.25V8M13,3A9,9 0 0,0 4,12H1L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3" />
+        </svg>
+      </button>
+
+      <!-- 文件操作按钮 -->
+      <button id="ip13p-open-file" class="btn" title="打开本地文件">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z" />
+        </svg>
+      </button>
+
+      <div class="ip13p-toolbar-spacer"></div>
+
+      <!-- 搜索和清除按钮 -->
+      <div class="ip13p-search-controls" id="ip13p-search-controls" style="display: none;">
+        <input type="text" id="ip13p-search-input" placeholder="搜索文本..." class="ip13p-search-input">
+        <button id="ip13p-search-btn-main" class="btn" title="搜索">🔍</button>
+        <span id="ip13p-search-count" class="ip13p-search-count"></span>
+        <button id="ip13p-search-prev" class="btn" title="上一个匹配">▲</button>
+        <button id="ip13p-search-next" class="btn" title="下一个匹配">▼</button>
+        <button id="ip13p-search-close" class="btn" title="关闭搜索">✕</button>
+      </div>
+
+      <div class="ip13p-status" id="ip13p-status">
+        <span id="ip13p-status-text" class="ip13p-status-text"></span>
+        <span id="ip13p-line-info">0/0 行</span>
+        <span id="ip13p-progress">0%</span>
+        <span id="ip13p-encoding-display" class="ip13p-encoding-display">UTF-8</span>
+      </div>
+
+      <div class="ip13p-controls">
+      <button id="ip13p-read" class="btn" title="朗读">▶</button>
+      <button id="ip13p-pause" class="btn" title="暂停">⏸</button>
+      <button id="ip13p-stop" class="btn" title="停止">■</button>
+      <button id="ip13p-prev" class="btn" title="上一段">◀</button>
+      <button id="ip13p-next" class="btn" title="下一段">▶</button>
+    </div>
+    </div>
+    
+    <!-- 历史记录菜单 -->
+    <div id="ip13p-history-menu" class="ip13p-dropdown-menu" style="display: none;">
+      <div class="ip13p-dropdown-header" id="ip13p-history-header">
+        播放历史记录
+        <div class="ip13p-history-controls">
+          <button id="ip13p-history-clear" class="ip13p-history-clear-btn" title="清除所有记录">🗑</button>
+          <button id="ip13p-history-sort-desc" class="ip13p-history-sort-btn active" title="倒序（最新在前）">↓</button>
+          <button id="ip13p-history-sort-asc" class="ip13p-history-sort-btn" title="正序（最新在后）">↑</button>
+        </div>
+        <button id="ip13p-history-close" class="ip13p-history-close-btn" title="关闭">✕</button>
+      </div>
+      <div class="ip13p-dropdown-content">
+        <div id="ip13p-history-list" style="max-height: 300px; overflow-y: auto;">
+          <!-- 历史记录项将在这里动态生成 -->
+        </div>
+      </div>
+    </div>
+
+    <div id="ip13p-editorwrap" class="ip13p-editorwrap">
+      <textarea id="ip13p-text" spellcheck="false"
+        placeholder="在此粘贴要朗读的文本。双击一行：在'单段模式'下只朗读本段；取消勾选'单段模式'从本行朗读到结尾。"></textarea>
+    </div>
+    
+    <!-- 隐藏的文件输入元素 -->
+    <input type="file" id="ip13p-file-input" accept=".txt,.doc,.docx,.xls,.xlsx,.pdf" style="display: none;">
+  </div>
+
+  <script src="ip_panel.js"></script>
+</body>
+</html>

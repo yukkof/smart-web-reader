@@ -1,0 +1,335 @@
+#tts-float {
+  position: fixed;
+  z-index: 2147483647;
+  right: 20px;
+  bottom: 20px;
+  min-width: 260px;
+  max-width: 360px;
+  color: #fff;
+  background: #1e1e1e;
+  border: 1px solid #444;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial;
+  font-size: 13px;
+  line-height:1.4em;
+  user-select:none;
+}
+
+#tts-float.tts-light {
+  background:#ffffff;
+  color:#000;
+  border:1px solid #999;
+  box-shadow:0 12px 24px rgba(0,0,0,0.2);
+}
+
+#tts-float.tts-mini .tts-main,
+#tts-float.tts-mini .tts-drawer-wrapper,
+#tts-float.tts-mini #tts-drawer-toggle {
+  display:none;
+}
+
+#tts-float.tts-mini .tts-mini-inline-controls {
+  display:flex;
+}
+#tts-float .tts-mini-inline-controls {
+  display:none;
+  gap:4px;
+}
+#tts-float.tts-mini .tts-head-actions {
+  display:none;
+}
+
+#tts-float .tts-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  background:#2a2a2a;
+  color:#fff;
+  padding:6px 8px;
+  cursor:move;
+  border-bottom:1px solid #444;
+  border-radius:12px 12px 0 0;
+  font-size:12px;
+  line-height:1.2em;
+}
+#tts-float.tts-light .tts-header {
+  background:#eee;
+  color:#000;
+  border-bottom:1px solid #999;
+}
+
+#tts-float .tts-header-left {
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+#tts-float .tts-head-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+}
+#tts-float .tts-icon-btn{
+  background:#2a2a2a;
+  border:1px solid #555;
+  border-radius:4px;
+  color:#fff;
+  font-size:12px;
+  line-height:1.2em;
+  padding:2px 6px;
+  cursor:pointer;
+  transition: all 0.2s ease;
+}
+#tts-float.tts-light .tts-icon-btn{
+  background:#fff;
+  border:1px solid #999;
+  color:#000;
+}
+#tts-float .tts-icon-btn:hover{
+  background:#3a3a3a;
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+#tts-float.tts-light .tts-icon-btn:hover{
+  background:#ddd;
+  box-shadow: 0 0 8px 2px rgba(0, 0, 0, 0.2);
+  border-color: rgba(0, 0, 0, 0.6);
+}
+#tts-float .tts-icon-btn:active {
+  animation: clickPulse 1s ease-out;
+}
+#tts-float.tts-light .tts-icon-btn:active {
+  animation: clickPulseLight 1s ease-out;
+}
+
+@keyframes clickPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.4);
+    transform: scale(0.98);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes clickPulseLight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.2);
+    transform: scale(0.98);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+    transform: scale(1);
+  }
+}
+
+#tts-float .tts-main {
+  padding:8px;
+  background:transparent;
+  color:inherit;
+}
+#tts-float .tts-status{
+  font-weight:bold;
+  margin-bottom:4px;
+}
+#tts-float .tts-network-warning,
+#tts-float .tts-voice-warning,
+#tts-float .tts-rate-warning{
+  display:none;
+  font-size:12px;
+  color:#ffcc66;
+  background:rgba(255,204,102,0.1);
+  border:1px solid rgba(255,204,102,0.3);
+  padding:4px 6px;
+  border-radius:4px;
+  margin-bottom:4px;
+}
+#tts-float.tts-light .tts-network-warning,
+#tts-float.tts-light .tts-voice-warning,
+#tts-float.tts-light .tts-rate-warning{
+  color:#a65a00;
+  background:rgba(255,204,0,0.15);
+  border:1px solid rgba(255,204,0,0.4);
+}
+#tts-float .tts-lang-status{
+  font-size:12px;
+  opacity:0.8;
+  margin-bottom:6px;
+}
+
+#tts-float .tts-controls{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+#tts-float .tts-controls button{
+  border:1px solid #555;
+  background:#2a2a2a;
+  color:#fff;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:12px;
+  padding:4px 6px;
+  transition: all 0.2s ease;
+}
+#tts-float.tts-light .tts-controls button{
+  background:#fff;
+  border:1px solid #999;
+  color:#000;
+}
+#tts-float .tts-controls button:hover{
+  background:#3a3a3a;
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+#tts-float.tts-light .tts-controls button:hover{
+  background:#ddd;
+  box-shadow: 0 0 8px 2px rgba(0, 0, 0, 0.2);
+  border-color: rgba(0, 0, 0, 0.6);
+}
+#tts-float .tts-controls button:active {
+  animation: clickPulse 1s ease-out;
+}
+#tts-float.tts-light .tts-controls button:active {
+  animation: clickPulseLight 1s ease-out;
+}
+
+#tts-float .tts-drawer-wrapper{
+  border:1px solid #444;
+  border-radius:8px;
+  padding:8px;
+  background:#2a2a2a;
+  margin-bottom:6px;
+}
+#tts-float.tts-light .tts-drawer-wrapper{
+  background:#f3f3f3;
+  border:1px solid #999;
+  color:#000;
+}
+#tts-float .tts-setting-row{
+  margin-bottom:8px;
+  font-size:12px;
+  color:inherit;
+  line-height:1.4em;
+}
+#tts-float .tts-setting-row label{
+  font-weight:bold;
+  font-size:12px;
+  color:inherit;
+  display:block;
+  margin-bottom:4px;
+}
+#tts-float .tts-setting-row input[type=range],
+#tts-float .tts-setting-row select{
+  width:100%;
+  background:#1e1e1e;
+  border:1px solid #555;
+  color:#fff;
+  padding:2px 4px;
+  border-radius:4px;
+  font-size:12px;
+  transition: all 0.2s ease;
+}
+#tts-float.tts-light .tts-setting-row input[type=range],
+#tts-float.tts-light .tts-setting-row select{
+  background:#fff;
+  border:1px solid #999;
+  color:#000;
+}
+#tts-float .tts-setting-row input[type=range]:hover,
+#tts-float .tts-setting-row select:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);
+}
+#tts-float.tts-light .tts-setting-row input[type=range]:hover,
+#tts-float.tts-light .tts-setting-row select:hover {
+  border-color: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 8px 2px rgba(0, 0, 0, 0.2);
+}
+#tts-float .tts-setting-row input[type=range]:active,
+#tts-float .tts-setting-row select:active {
+  animation: clickPulse 1s ease-out;
+}
+#tts-float.tts-light .tts-setting-row input[type=range]:active,
+#tts-float.tts-light .tts-setting-row select:active {
+  animation: clickPulseLight 1s ease-out;
+}
+#tts-float .tts-mode-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  font-size:12px;
+}
+#tts-float .tts-mode-row label{
+  font-weight:normal;
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+#tts-float .tts-mode-row .tts-theme-toggle{
+  border:1px solid #555;
+  background:#2a2a2a;
+  color:#fff;
+  border-radius:4px;
+  padding:4px 6px;
+  cursor:pointer;
+  font-size:12px;
+}
+#tts-float.tts-light .tts-mode-row .tts-theme-toggle{
+  background:#fff;
+  border:1px solid #999;
+  color:#000;
+}
+
+#tts-float .tts-drawer-handle{
+  text-align:center;
+  cursor:pointer;
+  font-size:12px;
+  opacity:0.8;
+  user-select:none;
+  padding:4px;
+  border-radius:4px;
+  background:#2a2a2a;
+  border:1px solid #444;
+}
+#tts-float.tts-light .tts-drawer-handle{
+  background:#eee;
+  border:1px solid #999;
+  color:#000;
+}
+
+#tts-float.tts-drawer-open .tts-drawer-wrapper{
+  display:block;
+}
+#tts-float:not(.tts-drawer-open) .tts-drawer-wrapper{
+  display:none;
+}
+
+/* show/hide animation */
+#tts-float.tts-show{
+  opacity:1;
+  transition:opacity .2s ease, transform .2s ease;
+  transform:translateY(0);
+}
+#tts-float.tts-hide{
+  opacity:0;
+  transition:opacity .2s ease, transform .2s ease;
+  transform:translateY(10px);
+}
+
+/* Input Panel base hidden state so toggle works cleanly */
+#tts-input-panel {
+  display:none;
+}

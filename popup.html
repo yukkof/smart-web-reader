@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    width: 380px;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    background: #1e1e1e;
+    color: #fff;
+  }
+  .section {
+    background: #2a2a2a;
+    border-radius: 8px;
+    padding: 15px;
+    border: 1px solid #444;
+  }
+  .headerRow-left {
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+  }
+  .masterBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+  }
+  .masterLine {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  /* toggle switch */
+  .toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+  }
+  .toggle-switch input {
+    opacity:0;
+    width:0;
+    height:0;
+  }
+  .toggle-slider {
+    position:absolute;
+    cursor:pointer;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background:#555;
+    border:1px solid #555;
+    transition:.2s;
+    border-radius:20px;
+  }
+  .toggle-slider:before{
+    content:"";
+    position:absolute;
+    height:16px;
+    width:16px;
+    left:2px;
+    bottom:2px;
+    background:#fff;
+    border-radius:50%;
+    transition:.2s;
+  }
+  /* 开时绿色 */
+  .toggle-switch input:checked + .toggle-slider{
+    background:#00c853;
+    border-color:#00c853;
+  }
+  .toggle-switch input:checked + .toggle-slider:before{
+    transform:translateX(18px);
+  }
+  .switch-inline{
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color:#999;
+    transition: all 0.2s ease;
+  }
+  
+  input[type="radio"]:not(:checked) {
+    accent-color: rgba(255, 255, 255, 0.8);
+    filter: brightness(1.2);
+  }
+  
+  input[type="radio"]:checked {
+    accent-color: #3b82f6;
+    filter: brightness(1.5);
+  }
+  
+  input[type="radio"]:hover {
+    filter: brightness(1.3);
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);
+  }
+
+  label {
+    color:#fff;
+    font-size:12px;
+  }
+  select, input[type="range"], input[type="color"] {
+    width:100%;
+    background:#1e1e1e;
+    border:1px solid #555;
+    color:#fff;
+    padding:4px;
+    border-radius:4px;
+    font-size:12px;
+    transition: all 0.2s ease;
+  }
+  
+  select:hover, input[type="range"]:hover, input[type="color"]:hover {
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);
+  }
+  
+  select:active, input[type="range"]:active, input[type="color"]:active {
+    animation: clickPulse 1s ease-out;
+  }
+  
+  /* 语音选择框样式 - 与自动识别语音模式选择框宽度一致 */
+  .voice-select {
+    width:100%;
+    background:#1e1e1e;
+    border:1px solid #555;
+    color:#fff;
+    padding:4px;
+    border-radius:4px;
+    font-size:12px;
+    transition: all 0.2s ease;
+  }
+  
+  .voice-select:hover {
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);
+  }
+  
+  .voice-select:active {
+    animation: clickPulse 1s ease-out;
+  }
+  .row-inline {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+  }
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+  }
+  button {
+    padding: 8px;
+    border: 1px solid #555;
+    background: #2a2a2a;
+    color:#fff;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    font-size:12px;
+  }
+  button:hover { 
+    background: #3a3a3a; 
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.8);
+  }
+  button:active {
+    animation: clickPulse 1s ease-out;
+  }
+  button:disabled { 
+    opacity:0.4; 
+    cursor:not-allowed; 
+  }
+  button:disabled:hover {
+    box-shadow: none;
+    border-color: #555;
+  }
+  
+  @keyframes clickPulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.4);
+      transform: scale(0.98);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+      transform: scale(1);
+    }
+  }
+  /* 停止按钮样式调整，使其与其他按钮大小匹配 */
+  #stopBtn {
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1;
+  }
+
+  .voice-setting {
+    margin-bottom: 12px;
+    font-size:12px;
+    color:#fff;
+    overflow-x: auto; /* 添加水平滚动，以防内容溢出 */
+  }
+  .voice-setting label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 13px;
+    color:#fff;
+  }
+
+  .voice-row-inline-head {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:8px;
+  }
+  .voice-row-inline-head span{
+    font-weight:bold;
+    font-size:13px;
+    color:#fff;
+  }
+  .voice-inline-buttons{
+    flex-shrink:0;
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+
+  .small-note {
+    font-size:11px;
+    color:#ccc;
+    line-height:1.4em;
+  }
+
+  .slider-setting {
+    margin-bottom:12px;
+    color:#fff;
+    font-size:12px;
+  }
+  .slider-setting label {
+    font-weight:bold;
+    font-size:13px;
+    color:#fff;
+    display:block;
+    margin-bottom:4px;
+  }
+  .slider-container {
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .miniStyleBtn{
+    border-radius:4px;
+    border:1px solid #555;
+    background:#2a2a2a;
+    color:#fff;
+    cursor:pointer;
+    font-size:12px;
+    padding:6px 8px;
+  }
+  .miniStyleBtn:hover{
+    background:#3a3a3a;
+    border-color:#777;
+  }
+  .miniStyleBtn:active{
+    background:#000;
+    border-color:#000;
+  }
+
+  .footer-row{
+    margin-top:16px;
+    border-top:1px solid #444;
+    padding-top:12px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+</style>
+</head>
+<body>
+  <div class="section" id="controlAndSettings">
+    <div class="headerRow-left" data-i18n="popup_title">网页朗读助手</div>
+
+    <!-- 总开关 + 语言切换 + 输入面板按钮 -->
+    <div class="masterBlock">
+      <div class="masterLine">
+        <div class="switch-inline" style="gap:6px;">
+          <label for="masterToggle" style="color:#ccc;font-size:12px;" data-i18n="master_switch">总开关</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="masterToggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <button class="miniStyleBtn" id="langToggleBtn" data-i18n="lang_toggle_btn">
+          English
+        </button>
+
+        <button class="miniStyleBtn" id="inputPanelBtn" data-i18n="input_panel_btn">
+          输入面板
+        </button>
+      </div>
+
+      <!-- 当前识别语言、当前使用语音和播放控制按钮 -->
+      <div style="font-size:11px;color:#ccc;margin-top:6px;">
+        <div><span data-i18n="current_lang">当前识别语言</span>: <span id="currentLang">?</span></div>
+        <div><span data-i18n="current_voice">当前使用语音</span>: <span id="currentVoice">?</span></div>
+      </div>
+
+      <div class="buttons">
+        <button id="playBtn" title="Play">▶</button>
+        <button id="pauseBtn" title="Pause">❚❚</button>
+        <button id="stopBtn" title="Stop">■</button>
+        <button id="prevBtn" title="Prev">←</button>
+        <button id="nextBtn" title="Next">→</button>
+      </div>
+
+      <div class="voice-setting" style="margin-bottom:0;">
+        <label data-i18n="auto_language_mode_title">自动识别语言模式</label>
+        <select id="autoLanguageModeSelect">
+          <option value="off"   data-i18n="auto_lang_off">固定语音(不自动)</option>
+          <option value="zh_en" data-i18n="auto_lang_zh_en">中英自动</option>
+          <option value="intl"  data-i18n="auto_lang_intl">国际多国语言自动</option>
+        </select>
+        <div class="small-note" data-i18n="auto_language_note">
+          固定语音 = 只用下面选择的语音。\n中英自动 = 只区分中文/英文并套用对应语音。\n国际多国语言自动 = 根据识别到的语言自动挑最接近的浏览器语音。
+        </div>
+      </div>
+    </div>
+
+    <!-- 语音选择 + 刷新 -->
+    <div class="voice-setting">
+      <div class="voice-row-inline-head">
+        <span data-i18n="default_voice_label">默认语音</span>
+        <div class="voice-inline-buttons">
+          <button class="miniStyleBtn" id="voiceRefreshBtn" data-i18n="voice_refresh_btn">刷新语音</button>
+        </div>
+      </div>
+      <select id="defaultVoiceSelect" class="voice-select">
+        <option value="">-- 选择默认语音 --</option>
+      </select>
+    </div>
+
+    <div class="voice-setting">
+      <label data-i18n="chinese_voice_label">中文语音</label>
+      <select id="chineseVoiceSelect" class="voice-select">
+        <option value="">-- 选择中文语音 --</option>
+      </select>
+    </div>
+
+    <div class="voice-setting">
+      <label data-i18n="english_voice_label">英文语音</label>
+      <select id="englishVoiceSelect" class="voice-select">
+        <option value="">-- 选择英文语音 --</option>
+      </select>
+    </div>
+
+    <!-- 播放参数 -->
+    <div class="slider-setting">
+      <label>
+        <span data-i18n="rate">语速</span>:
+        <span id="rateValue">1.0</span>
+      </label>
+      <div class="small-note" id="rateNote" style="color:#999;display:none;" data-i18n="rate_note">
+        提示：部分语音会自动限制到 1.5
+      </div>
+      <div class="slider-container">
+        <input type="range" id="rateSlider" min="0.1" max="5" step="0.1" value="1.0">
+      </div>
+    </div>
+
+    <div class="slider-setting">
+      <label>
+        <span data-i18n="pitch">音调</span>:
+        <span id="pitchValue">1.0</span>
+      </label>
+      <div class="slider-container">
+        <input type="range" id="pitchSlider" min="0.1" max="2" step="0.1" value="1.0">
+      </div>
+    </div>
+
+    <div class="slider-setting">
+      <label>
+        <span data-i18n="volume">音量</span>:
+        <span id="volumeValue">1.0</span>
+      </label>
+      <div class="slider-container">
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1.0">
+      </div>
+    </div>
+
+    <div class="voice-setting">
+      <label data-i18n="play_mode">播放模式:</label>
+      <div class="row-inline">
+        <label><input type="radio" name="mode" value="single"> <span data-i18n="mode_single">本段</span></label>
+        <label><input type="radio" name="mode" value="continuous" checked> <span data-i18n="mode_cont">连续</span></label>
+      </div>
+    </div>
+
+    <div class="voice-setting">
+      <label data-i18n="float_display">浮窗显示:</label>
+      <select id="displayStrategy">
+        <option value="manual" data-i18n="float_manual">手动关闭浮窗</option>
+        <option value="auto_hide" data-i18n="float_auto_hide">读完隐藏(暂停不隐藏)</option>
+        <option value="while_reading" data-i18n="float_while_reading">仅朗读时显示</option>
+        <option value="no_float" data-i18n="float_no_float">不弹浮窗</option>
+      </select>
+      <div class="small-note" data-i18n="float_note">
+        暂停不隐藏 = 停止才隐藏。\n“仅朗读时显示”=播放才显示；如果开启“暂停不隐藏”则暂停也不会隐藏。
+      </div>
+    </div>
+
+    <div class="voice-setting">
+      <div class="switch-inline" style="justify-content:space-between;">
+        <label style="margin-bottom:0;font-weight:bold;font-size:13px;color:#fff;" data-i18n="follow_tabs">跨标签页跟随</label>
+        <input type="checkbox" id="followAcrossTabsToggle" checked>
+      </div>
+      <div class="small-note" data-i18n="follow_tabs_note">
+        切到别的标签页时，浮窗会跟过去。
+      </div>
+    </div>
+
+    <div class="voice-setting">
+      <label data-i18n="float_style">浮窗主题 / 形态:</label>
+      <div class="row-inline">
+        <button class="miniStyleBtn" id="themeToggleBtn" data-i18n="theme_btn">白天风格</button>
+        <button class="miniStyleBtn" id="miniToggleBtn" data-i18n="mini_btn">切换迷你/完整</button>
+      </div>
+      <div class="small-note" data-i18n="mini_note">
+        迷你模式下只显示 播放/暂停/停止/上一段/下一段/关闭。
+      </div>
+    </div>
+
+    <div class="voice-setting">
+      <label data-i18n="highlight_mode">高亮模式:</label>
+      <select id="popupHighlightMode">
+        <option value="auto" data-i18n="hl_auto">自动(根据背景)</option>
+        <option value="light" data-i18n="hl_light">亮底色</option>
+        <option value="dark" data-i18n="hl_dark">暗底色</option>
+        <option value="off" data-i18n="hl_off">关闭高亮</option>
+      </select>
+    </div>
+
+    <div class="voice-setting">
+      <label data-i18n="custom_highlight">自定义高亮颜色:</label>
+      <div class="row-inline" style="align-items:flex-start;flex-direction:column;gap:8px;">
+        <div class="row-inline" style="width:100%;">
+          <label style="min-width:80px;" data-i18n="light_bg">亮背景色:</label>
+          <input type="color" id="highlightLightColor" value="#fff3cd" style="width:50px;height:24px;border:none;border-radius:3px;">
+          <span style="font-size:11px;color:#ccc;" data-i18n="light_bg_note">用于白色/浅色背景</span>
+        </div>
+        <div class="row-inline" style="width:100%;">
+          <label style="min-width:80px;" data-i18n="dark_bg">暗背景色:</label>
+          <input type="color" id="highlightDarkColor" value="#b4b4b4" style="width:50px;height:24px;border:none;border-radius:3px;">
+          <span style="font-size:11px;color:#ccc;" data-i18n="dark_bg_note">用于黑色/深色背景</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-row">
+      <button class="miniStyleBtn" id="openDebugBtn" data-i18n="debug_btn">调试日志</button>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

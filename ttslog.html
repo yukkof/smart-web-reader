@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TTS Trace Logs</title>
+<style>
+ body {
+   background:#1e1e1e;
+   color:#fff;
+   font-family:monospace;
+   padding:20px;
+ }
+ pre {
+   background:#2a2a2a;
+   border:1px solid #444;
+   padding:10px;
+   border-radius:6px;
+   white-space:pre-wrap;
+   word-break:break-word;
+   max-height:70vh;
+   overflow:auto;
+   font-size:12px;
+   line-height:1.4em;
+ }
+ button{
+   background:#2a2a2a;
+   color:#fff;
+   border:1px solid #444;
+   border-radius:4px;
+   padding:4px 8px;
+   font-size:12px;
+   cursor:pointer;
+   margin-right:6px;
+ }
+ button:hover{background:#3a3a3a;}
+</style>
+</head>
+<body>
+  <h2>TTS Trace Logs</h2>
+  <div style="margin-bottom:12px;">
+    <button id="refreshBtn">Refresh</button>
+    <button id="clearBtn">Clear</button>
+    <button id="downloadBtn">Download JSON</button>
+    <button id="copyBtn">Copy</button>
+  </div>
+  <pre id="logBox">Loading...</pre>
+
+<script src="ttslog.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Debug Logs</title>
+<style>
+ body {
+   background:#1e1e1e;
+   color:#fff;
+   font-family:monospace;
+   padding:20px;
+ }
+ pre {
+   background:#2a2a2a;
+   border:1px solid #444;
+   padding:10px;
+   border-radius:8px;
+   max-height:70vh;
+   overflow:auto;
+   white-space:pre-wrap;
+   word-break:break-word;
+ }
+ button{
+   background:#2a2a2a;
+   color:#fff;
+   border:1px solid #555;
+   border-radius:4px;
+   padding:6px 10px;
+   cursor:pointer;
+   margin-right:10px;
+ }
+ button:hover{background:#3a3a3a;}
+</style>
+</head>
+<body>
+  <h2>Debug Logs</h2>
+  <div style="margin-bottom:12px;">
+    <button id="refreshBtn">Refresh</button>
+    <button id="clearBtn">Clear</button>
+    <button id="downloadBtn">Download JSON</button>
+    <button id="copyBtn">Copy</button>
+  </div>
+  <pre id="logBox">Loading...</pre>
+
+<script src="debug.js"></script>
+</body>
+</html>
