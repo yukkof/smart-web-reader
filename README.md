@@ -14,9 +14,10 @@ Chrome / Edge 浏览器插件（Manifest V3）：**双击网页上的段落，�
 
 ## 安装
 
-### 方式一：Chrome 应用商店（审核中）
+### 方式一：应用商店（审核中）
 
-商店条目「智能网页朗读助手 / Smart Web Reader」审核通过后，可在商店搜索安装。
+- **Chrome 应用商店**：条目「智能网页朗读助手 / Smart Web Reader」，审核通过后可在商店搜索安装。
+- **Microsoft Edge 加载项商店**：审核通过后可通过 https://microsoftedge.microsoft.com/addons/detail/0RDCKFN10M5W 安装。
 
 ### 方式二：加载已解压的扩展程序
 
